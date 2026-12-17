@@ -1,6 +1,11 @@
 # Budget Meal Planner
 
-Monorepo for a budget-aware meal planning application.
+Plans a week of meals within a set grocery budget. It combines recipes from Spoonacular with live product prices from Salling Group's API and optimises the plan so the shopping list stays under budget.
+
+## Architecture
+
+- **Frontend** (React, TypeScript, Vite, Tailwind): plan criteria, the generated plan and the shopping list. Meal plan generation sits behind one interface (`frontend/src/services/mealPlanGenerator`), so the strategy can be swapped without touching the UI.
+- **Backend** (Express, TypeScript): a thin proxy that keeps the Spoonacular and Salling API keys on the server, with caching and request timeouts, layered as routes → services → clients → mappers.
 
 ## Structure
 
